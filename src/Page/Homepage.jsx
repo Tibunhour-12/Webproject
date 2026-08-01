@@ -9,6 +9,10 @@ import { usePopular } from '../hook/popular'
 import { useHero } from '../hook/Hero'
 import { useclub } from '../hook/Logoclub'
 import { usenational } from '../hook/National';
+import { useFavorites } from "../Context/Favoriteicon";
+import Card from './Card';
+import { useCart } from '../Context/Cart'
+
 const Homepage = () => {
     const navigate = useNavigate();
     const { trending, loading: trendingLoading } = useTrending(); 
@@ -16,9 +20,12 @@ const Homepage = () => {
     const {Hero, loading: HeroLoading } = useHero(); 
     const {Logoclub,loading:LogoclubLoading}=useclub();
     const {National,loading:NationalLoading}=usenational();
-
-
+    const [favorites, setFavorites] = useState([]);
+    const { isFavorite, toggleFavorite } = useFavorites();  
     const [search , setsearch]=useState("");
+    const { addToCart } = useCart()
+
+
     const filteritem=popular.filter((item)=>
         item.name.toLowerCase().includes(search.toLowerCase())
         
@@ -223,43 +230,14 @@ const Homepage = () => {
 
                         ):(
                             filteritem.map((item,index)=>(
-                                   <div
+                        <Card
                                 key={item.id}
-                                data-aos="fade-up"
-                                data-aos-delay={index* 100}
-                                className="w-full bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 overflow-hidden group"
-                            >
-                                <div className="relative w-full h-[260px] bg-gradient-to-b from-gray-50 to-gray-100 overflow-hidden">
-                                    <img
-                                        src={item.image}
-                                        alt={item.name}
-                                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                                    />
-                                </div>
-
-                                <div className="p-5">
-                                    <div className="flex items-center gap-1 mb-2">
-                                        {[...Array(5)].map((_, i) => (
-                                            <svg key={i} className="w-4 h-4 text-amber-400 fill-current" viewBox="0 0 20 20">
-                                                <path d="M10 15l-5.878 3.09L5.64 12.545.763 7.91l6.545-.955L10 1l2.692 5.955 6.545.955-4.878 4.635 1.518 5.545z" />
-                                            </svg>
-                                        ))}
-                                    </div>
-
-                                    <h3 className="font-bold text-slate-900 text-lg truncate">{item.name}</h3>
-                                    <p className="text-sm text-gray-400 mb-4">{item.role}</p>
-
-                                    <div className="flex items-center justify-between">
-                                        <span className="text-xl font-extrabold text-slate-900">${item.price}</span>
-                                        <button className="flex items-center gap-2 bg-slate-900 text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-slate-800 active:scale-95 transition">
-                                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-                                            </svg>
-                                            Add
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
+                                item={item}
+                                index={index}
+                                isFavorite={isFavorite}
+                                toggleFavorite={toggleFavorite}
+                                addToCart={addToCart}
+                        />
                             ))
                         )}
                         

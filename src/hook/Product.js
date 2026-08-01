@@ -25,12 +25,11 @@ export function useProduct(id) {
         const fetchProduct = async () => {
             setLoading(true);
             try {
-                const snap = await getDoc(doc(db, "Product", id));
+                const snap= await getDoc(doc(db, "Product", id));
                 setProduct(snap.exists() ? { id: snap.id, ...snap.data() } : null);
             } catch (err) {
                 setProduct(null);
             } finally {
-
                 setLoading(false);
             }
         };

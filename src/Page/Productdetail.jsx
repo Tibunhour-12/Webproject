@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useProduct } from '../hook/Product'
 import { Navigate, useParams } from 'react-router-dom'
 import { useState } from 'react'
@@ -7,6 +7,7 @@ import Products from './Products'
 export const Productdetail = () => {
     const {id}=useParams()
     const [product, Loading] =useProduct(id)
+    const [products,setProduct] = useState(null);
     const [value,setvalue]=useState(1)
     const increase=()=>setvalue((q)=>q+1)
     const discrease=()=>setvalue((q)=>(q>1?q-1:1))
@@ -14,6 +15,7 @@ export const Productdetail = () => {
     const [selectsize,setSetectsize]=useState(null)
     const [imagemian,setimageMain]=useState(null)
     const navigate = useNavigate()
+
     if (Loading) {
         return <p className="text-center mt-20 text-gray-400">Loading product...</p>
     }

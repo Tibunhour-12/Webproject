@@ -1,21 +1,26 @@
-import { useEffect, useState } from "react";
-import { collection,doc,getDocs } from "firebase/firestore";
-import { db } from "../config/firebase";
-export function usePopular(){
-    const [popular,setPopular]=useState([]);
-    const [loading,setLoading]=useState(true);
+import { useState, useEffect } from 'react';
+import { collection, getDocs } from 'firebase/firestore';
+import { db } from '../config/firebase';
 
-    useEffect(()=>{
-        const fetchPopular= async()=>{
-            const snapshot=await getDocs(collection(db,"Popular"));
-            const data=snapshot.docs.map((doc)=>({
-                id:doc.id,
-                ...doc.data(),
-            }));
-            setPopular(data);
-            setLoading(false);
-        };
-        fetchPopular();
-    },[]);
-    return{popular,loading}
-}
+export const usePopular = () => {
+  const [popular, setPopular] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const querySnapshot = await getDocs(collection(db, "Popular"));
+        const items = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        setPopular(items);
+      } catch (error) {
+        console.error("Error fetching popular jerseys:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  return { popular, loading };
+};

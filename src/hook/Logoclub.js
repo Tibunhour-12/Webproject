@@ -13,6 +13,7 @@ export function useclub() {
                 id: doc.id,
                 ...doc.data(),
             }));
+            console.log(data)
             setLogoclub(data);
             setLoading(false);
         };

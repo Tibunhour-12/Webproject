@@ -2,6 +2,10 @@
 import { useState } from "react"
 import {  useProducts } from "../hook/Product";
 import { useNavigate } from "react-router-dom";
+import Card from "./Card";
+import { useFavorites } from "../Context/Favoriteicon";
+import {useCart} from '../Context/Cart'
+
 const fillter=[
     'All',
     'National',
@@ -56,45 +60,26 @@ const { Product,Loading } = useProducts()
 const [selectedProduct, setSelectedProduct] = useState('All')
 const [selectedSize, setSelectedSize] = useState(null)
 const navigate=useNavigate()
-
+const { isFavorite, toggleFavorite } = useFavorites();
 const filterProduct=(Product||[]).filter((item)=>{
     if(selectedProduct=='All'||!selectedProduct)return true
     return item.category?.trim()===selectedProduct
 })
+const {addToCart}=useCart();
+
+
 
 const cart = filterProduct.map((item,index) => (
-        <div
-            key={item.id}
-            data-aos="fade-up"
-            data-aos-delay={index * 100}
-            onClick={()=>navigate(`/Product/${item.id}`)}
-            className="w-full bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 overflow-hidden group"
-        >
-            <div className="relative w-full h-[270px] bg-gradient-to-b from-gray-50 to-gray-100 overflow-hidden">
-                <img
-                    src={item.image}
-                    alt={item.name}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                />
-            </div>
-
-            <div className="p-5">
-
-                <h3 className="font-bold text-slate-900 text-lg truncate">{item.name}</h3>
-                <p className="text-sm text-gray-400 mb-4">{item.category}</p>
-
-                <div className="flex items-center justify-between">
-                    <span className="text-xl font-extrabold text-slate-900">${item.price}</span>
-                    <button className="flex items-center bg-slate-900 text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-slate-800 active:scale-95 transition">
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-                        </svg>
-                        Add
-                    </button>
-                    <button className="flex items-center  bg-red-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-slate-800 active:scale-95 transition">Buy</button>
-                </div>
-            </div>
-        </div>
+        <div key={item.id} onClick={() => navigate(`/Product/${item.id}`)}>
+      <Card
+        item={item}
+        index={index}
+        isFavorite={isFavorite}
+        toggleFavorite={toggleFavorite}
+        Showstart={false}
+        addToCart={addToCart}
+      />
+    </div>
     ))
   return (
     <>
